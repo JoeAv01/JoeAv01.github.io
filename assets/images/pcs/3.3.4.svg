@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="650" viewBox="0 0 1200 650">
+  <defs>
+    <marker id="arrow-black" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#111"/></marker>
+    <marker id="arrow-red" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#e11d48"/></marker>
+    <style>
+      text { font-family:'Microsoft YaHei','Noto Sans SC',Arial,sans-serif; fill:#111; }
+      .main { font-size:28px; font-weight:700; }
+      .medium { font-size:25px; font-weight:700; }
+      .small { font-size:22px; font-weight:600; }
+      .arrow { fill:none; stroke:#111; stroke-width:3; marker-end:url(#arrow-black); }
+      .control { fill:none; stroke:#111; stroke-width:4; stroke-dasharray:13 10; marker-end:url(#arrow-black); }
+      .redwire { fill:none; stroke:#e11d48; stroke-width:4; marker-end:url(#arrow-red); }
+      .box { fill:#fff; stroke:#111; stroke-width:3; }
+    </style>
+  </defs>
+  <rect width="1200" height="650" fill="#fff"/>
+
+  <text x="500" y="54" font-size="30" font-weight="700" fill="#d40000">每次循环都要对进位</text>
+  <text x="500" y="94" font-size="30" font-weight="700" fill="#d40000">C、乘积寄存器P和乘</text>
+  <text x="500" y="134" font-size="30" font-weight="700" fill="#d40000">数寄存器实现同步逻</text>
+  <text x="500" y="174" font-size="30" font-weight="700">辑“右移”</text>
+
+  <rect x="150" y="45" width="295" height="70" class="box"/>
+  <text x="297" y="90" text-anchor="middle" class="main">被乘数寄存器X</text>
+
+  <path d="M75 190 H170 L218 242 L266 190 H430 L355 340 H150 Z" class="box"/>
+  <text x="252" y="276" text-anchor="middle" class="main">64位 ALU</text>
+
+  <path d="M298 115 V185" class="arrow"/>
+  <line x1="286" y1="132" x2="309" y2="155" stroke="#111" stroke-width="2"/>
+  <text x="319" y="151" class="small">64</text>
+
+  <path d="M242 515 V594 H24 V148 H122 V187" class="arrow"/>
+  <line x1="108" y1="164" x2="131" y2="187" stroke="#111" stroke-width="2"/>
+  <text x="132" y="176" class="small">64</text>
+
+  <path d="M252 340 V446" class="arrow"/>
+  <line x1="240" y1="388" x2="263" y2="411" stroke="#111" stroke-width="2"/>
+  <text x="271" y="410" class="small">64</text>
+
+  <rect x="52" y="457" width="72" height="70" class="box"/>
+  <text x="88" y="503" text-anchor="middle" class="main">C</text>
+  <path d="M151 250 H88 V446" class="redwire"/>
+  <path d="M124 492 H164" class="arrow"/>
+
+  <rect x="165" y="448" width="565" height="96" class="box"/>
+  <line x1="445" y1="448" x2="445" y2="544" stroke="#111" stroke-width="3" stroke-dasharray="5 5"/>
+  <text x="305" y="505" text-anchor="middle" class="medium">乘积寄存器P</text>
+  <text x="588" y="505" text-anchor="middle" class="medium">乘数寄存器Y</text>
+  <text x="445" y="428" text-anchor="middle" class="main">128 位</text>
+  <path d="M585 422 H713" class="redwire"/>
+
+  <rect x="900" y="410" width="270" height="142" rx="72" fill="#fff" stroke="#d4380d" stroke-width="4"/>
+  <text x="1035" y="468" text-anchor="middle" class="main">控制逻辑</text>
+  <text x="1035" y="510" text-anchor="middle" class="main">计数器Cn</text>
+
+  <path d="M900 430 V310 H430" class="control"/>
+  <text x="446" y="292" class="main">加</text>
+  <path d="M900 466 H735" class="control"/>
+  <text x="754" y="450" class="main">右移</text>
+  <path d="M900 515 H735" class="control"/>
+  <text x="746" y="548" class="main">写使能</text>
+
+  <path d="M705 544 V610 H1035 V557" class="redwire"/>
+  <path d="M1110 630 V558" class="arrow"/>
+  <text x="1122" y="625" class="main">时钟</text>
+</svg>

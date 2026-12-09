@@ -5,12 +5,12 @@
 {{- $groupID := printf "content-tabs-%s" ($id | anchorize) -}}
 {{- $label := .Get "label" | default "内容切换" -}}
 {{- $variant := .Get "variant" | default "default" -}}
-{{- if not (in (slice "default" "example") $variant) -}}
+{{- if not (in (slice "default" "example" "tip") $variant) -}}
   {{- errorf "tabs shortcode received unsupported variant %q: %s" $variant .Position -}}
 {{- end -}}
 {{- $openValue := lower (printf "%v" (.Get "open" | default "true")) -}}
-{{- if and (eq $variant "example") (not (in (slice "true" "false") $openValue)) -}}
-  {{- errorf "example tabs shortcode open parameter must be true or false: %s" .Position -}}
+{{- if and (ne $variant "default") (not (in (slice "true" "false") $openValue)) -}}
+  {{- errorf "%s tabs shortcode open parameter must be true or false: %s" $variant .Position -}}
 {{- end -}}
 {{- .Page.Store.Set "hasTabs" true -}}
 {{- $content := .Inner -}}
@@ -19,7 +19,12 @@
   {{- errorf "tabs shortcode requires at least one nested tab: %s" .Position -}}
 {{- end -}}
 
-{{- if eq $variant "example" }}
+{{- if eq $variant "tip" }}
+<details class="admonition admonition--tip admonition--collapsible" data-tabs id="{{ $groupID }}"{{ if eq $openValue "true" }} open{{ end }}>
+  <summary class="admonition__title">
+    {{- partial "admonition-heading.html" (dict "type" "tip" "title" $label "collapsible" true) }}
+  </summary>
+{{- else if eq $variant "example" }}
 <details class="content-tabs content-tabs--example" data-tabs id="{{ $groupID }}"{{ if eq $openValue "true" }} open{{ end }}>
   <summary class="content-tabs__heading">
     <span class="content-tabs__heading-icon" aria-hidden="true">
@@ -44,7 +49,7 @@
   <div class="content-tabs__panels">
     {{- $content }}
   </div>
-{{- if eq $variant "example" }}
+{{- if ne $variant "default" }}
 </details>
 {{- else }}
 </div>

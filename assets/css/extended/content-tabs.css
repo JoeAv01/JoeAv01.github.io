@@ -88,6 +88,11 @@
   border-bottom-color: rgba(var(--content-tabs-example-color), 0.42);
 }
 
+.admonition--tip > .content-tabs__list {
+  background: var(--theme);
+  border-bottom-color: rgba(var(--admonition-color), 0.42);
+}
+
 .content-tabs__tab {
   position: relative;
   flex: 0 0 auto;
@@ -143,6 +148,15 @@
 
 .content-tabs--example .content-tabs__tab[aria-selected="true"]::after {
   background: rgb(var(--content-tabs-example-tab-color));
+}
+
+.admonition--tip > .content-tabs__list .content-tabs__tab[aria-selected="true"] {
+  color: var(--primary);
+  background: transparent;
+}
+
+.admonition--tip > .content-tabs__list .content-tabs__tab[aria-selected="true"]::after {
+  background: rgb(var(--admonition-color));
 }
 
 .content-tabs__tab:focus-visible {

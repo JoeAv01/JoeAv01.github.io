@@ -17,3 +17,31 @@
     font-size: 0.9em;
     line-height: 1.5;
 }
+
+#content-tabs-chapter-3-exercise-3-19 .content-tabs__panel img {
+    display: block;
+    width: 60%;
+    height: auto;
+    margin: 1rem auto;
+}
+
+#content-tabs-chapter-4-combinational-elements .content-tabs__panel img {
+    display: block;
+    width: 50%;
+    height: auto;
+    margin: 1rem auto;
+}
+
+#content-tabs-chapter-4-instruction-datapaths .content-tabs__panel img {
+    display: block;
+    width: 70%;
+    height: auto;
+    margin: 1rem auto;
+}
+
+#content-tabs-chapter-4-pipeline-operation .content-tabs__panel img {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 1rem auto;
+}
